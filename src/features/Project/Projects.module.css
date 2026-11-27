@@ -1,0 +1,240 @@
+
+.projects {
+  padding: 28px;
+  min-width: 0;
+}
+
+/* عنوان الصفحة */
+.pageHeading {
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.pageHeading h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: var(--text-primary);
+}
+
+.pageHeading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* زر إضافة مشروع */
+.pageHeading button {
+  background: #0d9488;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.pageHeading button:hover {
+  background: #0f766e;
+}
+
+/* صندوق الجدول */
+.tableCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+/* الجدول */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table th {
+  padding: 15px 14px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--surface-secondary);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* أزرار الإجراءات */
+.table td button {
+  border: none;
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 3px;
+  transition: 0.2s ease;
+}
+
+.table td button:nth-child(1) {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.table td button:nth-child(1):hover {
+  background: #dbeafe;
+}
+
+.table td button:nth-child(2) {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.table td button:nth-child(2):hover {
+  background: #ffedd5;
+}
+
+.table td button:nth-child(3) {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.table td button:nth-child(3):hover {
+  background: #fee2e2;
+}
+
+/* الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .projects {
+    padding: 16px;
+  }
+
+  .pageHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .tableCard {
+    padding: 12px;
+  }
+}
+
+/* خلفية نافذة المشروع */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* صندوق النافذة */
+.modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal h2 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-size: 22px;
+}
+
+.modal > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal label {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modal input,
+.modal select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.modal input:focus,
+.modal select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.modal button {
+  width: 100%;
+  border: none;
+  padding: 11px;
+  border-radius: 8px;
+  font-weight: 600;
+  background: #0d9488;
+  color: white;
+}
+
+.modal button:last-child {
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 480px) {
+  .projects {
+    padding: 8px;
+  }
+
+  .pageHeading h1 {
+    font-size: 21px;
+  }
+
+  .pageHeading button {
+    width: 100%;
+  }
+
+  .modalOverlay {
+    padding: 12px;
+  }
+
+  .modal {
+    max-height: calc(100vh - 24px);
+    padding: 18px;
+  }
+}

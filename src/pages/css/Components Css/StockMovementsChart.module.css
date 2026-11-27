@@ -1,0 +1,40 @@
+
+.chartCard {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.chartHeader {
+  margin-bottom: 24px;
+}
+
+.chartHeader h2 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.chartHeader p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.chartContainer {
+  width: 100%;
+  height: 300px;
+}
+
+@media (max-width: 600px) {
+  .chartCard {
+    padding: 16px;
+  }
+
+  .chartContainer {
+    height: 250px;
+  }
+}

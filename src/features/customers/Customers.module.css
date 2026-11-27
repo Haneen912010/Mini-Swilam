@@ -1,0 +1,298 @@
+
+.customers {
+  padding: 28px;
+}
+
+.pageHeading {
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.pageHeading h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: var(--text-primary);
+}
+
+.pageHeading p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.tableCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table th {
+  padding: 14px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+.addButton {
+  background: #0d9488;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.addButton:hover {
+  background: #0f766e;
+}
+
+/* خلفية النافذة */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* صندوق النافذة */
+.modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* عنوان النافذة */
+.modal h2 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-size: 22px;
+}
+
+/* مجموعات الحقول */
+.modal > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* أسماء الحقول */
+.modal label {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* حقول الإدخال */
+.modal input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.modal input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* تفاصيل العميل */
+.modal p {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--surface-secondary);
+  border-radius: 8px;
+  color: var(--text-primary);
+}
+
+/* الأزرار */
+.modal button {
+  width: 100%;
+}
+
+
+.modal button:hover {
+  opacity: 0.9;
+}
+
+.modal .primaryButton:hover {
+  background: #1d4ed8;
+  opacity: 1;
+}
+
+.modal .secondaryButton:hover {
+  background: #e2e8f0;
+  opacity: 1;
+}
+
+/* الأزرار داخل جدول العملاء */
+.viewButton,
+.editButton,
+.deleteButton {
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 3px;
+  transition: 0.2s ease;
+}
+
+/* زر العرض */
+.viewButton {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.viewButton:hover {
+  background: #dbeafe;
+}
+
+/* زر التعديل */
+.editButton {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.editButton:hover {
+  background: #ffedd5;
+}
+
+/* زر الحذف */
+.deleteButton {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.deleteButton:hover {
+  background: #fee2e2;
+}
+
+/* زر الحفظ والإضافة */
+.primaryButton {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.primaryButton:hover {
+  background: #1d4ed8;
+}
+
+/* زر الإغلاق */
+.secondaryButton {
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.secondaryButton:hover {
+  background: #e2e8f0;
+}
+
+@media (max-width: 768px) {
+  .customers {
+    padding: 16px;
+  }
+
+  .pageHeading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pageHeading h1 {
+    font-size: 21px;
+  }
+
+  .addButton {
+    width: 100%;
+  }
+
+  .tableCard {
+    padding: 12px;
+  }
+
+  .modalOverlay {
+    padding: 12px;
+  }
+
+  .modal {
+    max-height: calc(100vh - 24px);
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .customers {
+    padding: 8px;
+  }
+
+  .pageHeading h1 {
+    font-size: 17px;
+  }
+
+  .pageHeading p {
+    font-size: 12px;
+  }
+
+  .tableCard {
+    margin-inline: -4px;
+    border-radius: 10px;
+  }
+
+  .modalOverlay {
+    align-items: flex-end;
+    padding: 8px;
+  }
+
+  .modal {
+    max-height: calc(100vh - 16px);
+    padding: 16px;
+  }
+}
