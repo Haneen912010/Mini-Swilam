@@ -7,7 +7,8 @@ import type { FormData } from "./inventory.form";
 
 export function buildInventoryItemData(
   formData: FormData,
-  editingItem: InventoryItem | null
+  editingItem: InventoryItem | null,
+  lowStockAlert = 0
 ): Omit<InventoryItem, "id"> {
   const firstGrade = Number(formData.firstGrade);
   const secondGrade = Number(formData.secondGrade);
@@ -23,7 +24,7 @@ export function buildInventoryItemData(
       ? "discontinued"
       : quantity === 0
         ? "out-of-stock"
-        : quantity <= minQuantity
+        : quantity <= Math.max(minQuantity, lowStockAlert)
           ? "low-stock"
           : "in-stock";
 

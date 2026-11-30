@@ -76,7 +76,7 @@ export function getInventory(): InventoryItem[] {
     if (savedInventory !== null) {
       const parsedInventory: unknown = JSON.parse(savedInventory);
 
-      if (Array.isArray(parsedInventory) && parsedInventory.length > 0) {
+      if (Array.isArray(parsedInventory)) {
         return (parsedInventory as InventoryItem[]).map(
           normalizeInventoryItem
         );

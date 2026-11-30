@@ -7,6 +7,8 @@ type ConfirmDialogProps = {
   message: string;
   onConfirm: () => void;
   onCancel: () => void;
+  cancelLabel?: string;
+  confirmLabel?: string;
 };
 
 function ConfirmDialog({
@@ -15,6 +17,8 @@ function ConfirmDialog({
   message,
   onConfirm,
   onCancel,
+  cancelLabel = "إلغاء",
+  confirmLabel = "تأكيد الحذف",
 }: ConfirmDialogProps) {
   if (!isOpen) return null;
 
@@ -35,7 +39,7 @@ function ConfirmDialog({
             className={styles.cancelButton}
             onClick={onCancel}
           >
-            إلغاء
+            {cancelLabel}
           </button>
 
           <button
@@ -43,7 +47,7 @@ function ConfirmDialog({
             className={styles.confirmButton}
             onClick={onConfirm}
           >
-            تأكيد الحذف
+            {confirmLabel}
           </button>
         </div>
       </div>

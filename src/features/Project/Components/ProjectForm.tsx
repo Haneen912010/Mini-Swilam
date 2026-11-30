@@ -2,6 +2,7 @@
 import styles from "../Projects.module.css";
 import type { Customer } from "../../customers/logic/customer.types";
 import { useLanguage } from "../../../pages/dashboard/Logic/language-context";
+import { getSettings } from "../../settings/Logic/settings.storage";
 
 type ProjectFormProps = {
   isOpen: boolean;
@@ -35,6 +36,10 @@ function ProjectForm({
   onClose,
 }: ProjectFormProps) {
   const { t } = useLanguage();
+  const projectStatuses = getSettings().projectStatuses
+    .split(",")
+    .map((status) => status.trim())
+    .filter(Boolean);
   if (!isOpen) return null;
 
   return (
@@ -83,9 +88,9 @@ function ProjectForm({
             value={projectStatus}
             onChange={(e) => onStatusChange(e.target.value)}
           >
-            <option value="جاري التنفيذ">{t("inProgress")}</option>
-            <option value="مكتمل">{t("completed")}</option>
-            <option value="متوقف">{t("stopped")}</option>
+            {projectStatuses.map((status) => (
+              <option key={status} value={status}>{status}</option>
+            ))}
           </select>
         </div>
 

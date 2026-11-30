@@ -1,0 +1,289 @@
+
+.page {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(14px, 2.5vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.addButton {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary, #2563eb);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.addButton:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+/* Summary */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.summaryCard {
+  position: relative;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.summaryCard:hover {
+  border-color: var(--primary, #2563eb);
+  transform: translateY(-2px);
+}
+
+.summaryCard span {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.summaryCard strong {
+  color: var(--text-primary);
+  font-size: clamp(23px, 2.5vw, 30px);
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Table */
+.tableSection {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.tableSection h2 {
+  margin: 0 0 22px;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: 8px;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+}
+
+.table th,
+.table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.table th {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.table td {
+  color: var(--text-primary);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+
+/* Movement badges */
+.inBadge,
+.outBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 65px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.inBadge {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.outBadge {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.empty {
+  padding: 48px 16px !important;
+  text-align: center;
+  color: var(--text-primary) !important;
+  font-size: 14px !important;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.actions button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.editButton {
+  color: var(--primary);
+}
+
+.deleteButton {
+  color: #dc2626;
+}
+
+.actions button:hover {
+  background: var(--surface-secondary);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tableSection {
+    padding: 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .page {
+    padding: 14px;
+    gap: 20px;
+  }
+
+  .header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .header h1 {
+    font-size: 21px;
+  }
+
+  .addButton {
+    width: 100%;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .summaryCard {
+    padding: 16px 13px;
+    gap: 10px;
+    border-radius: 11px;
+  }
+
+  .summaryCard span {
+    font-size: 12px;
+  }
+
+  .summaryCard strong {
+    font-size: 23px;
+  }
+
+  .tableSection {
+    padding: 15px 12px;
+    border-radius: 11px;
+  }
+
+  .tableSection h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .table th,
+  .table td {
+    padding: 13px 11px;
+    font-size: 12px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryCard {
+    padding: 14px;
+  }
+}

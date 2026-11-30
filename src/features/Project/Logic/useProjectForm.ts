@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import type { Project } from "./project.types";
+import { getSettings } from "../../settings/Logic/settings.storage";
 
 export function useProjectForm() {
   // حالة ظهور النموذج
@@ -10,8 +11,13 @@ export function useProjectForm() {
   const [projectName, setProjectName] = useState("");
   const [customerId, setCustomerId] = useState("");
   const [projectLocation, setProjectLocation] = useState("");
+  const getDefaultStatus = () =>
+    getSettings().projectStatuses
+      .split(",")
+      .map((status) => status.trim())
+      .find(Boolean) ?? "جاري التنفيذ";
   const [projectStatus, setProjectStatus] =
-    useState("جاري التنفيذ");
+    useState(getDefaultStatus);
 
   // المشروع الجاري تعديله
   const [editingProjectId, setEditingProjectId] =
@@ -22,7 +28,7 @@ export function useProjectForm() {
     setProjectName("");
     setCustomerId("");
     setProjectLocation("");
-    setProjectStatus("جاري التنفيذ");
+    setProjectStatus(getDefaultStatus());
     setEditingProjectId(null);
   }
 

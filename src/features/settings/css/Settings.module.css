@@ -1,0 +1,382 @@
+
+.page {
+  padding: 26px;
+  color: var(--text-primary);
+  min-height: 100%;
+}
+
+:root[data-theme="light"] .page {
+  color: #111827;
+}
+
+:root[data-theme="dark"] .page {
+  color: var(--text-primary);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0 0 7px;
+  font-size: 25px;
+}
+
+.header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.saved {
+  color: #16a34a;
+  font-size: 12px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.navigation,
+.content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  position: sticky;
+  top: 20px;
+}
+
+.navItem {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: start;
+  padding: 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+
+.navItem:hover {
+  background: var(--surface-hover);
+}
+
+.active {
+  background: #3b82f6;
+  color: white;
+}
+
+.active:hover {
+  background: #2563eb;
+}
+
+.content {
+  min-height: 420px;
+}
+
+.content h2 {
+  font-size: 19px;
+  margin: 0 0 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 650px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  color: inherit;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 43px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--surface-secondary);
+  color: inherit;
+  font: inherit;
+}
+
+.toggleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.toggleRow input {
+  width: 18px;
+  height: 18px;
+  accent-color: #3b82f6;
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 0;
+}
+
+.notice h3,
+.notice p {
+  margin: 0;
+}
+
+.notice p {
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.primaryButton {
+  border: 0;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: white;
+  padding: 12px 20px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.saveButton {
+  display: block;
+  margin: 24px 0 0 auto;
+  border: 0;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #fff;
+  min-height: 44px;
+  padding: 0 22px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  inset-inline-end: 24px;
+  bottom: 24px;
+  z-index: 2000;
+  padding: 14px 18px;
+  border: 1px solid #22c55e;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #166534;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .toast {
+  background: #14532d;
+  color: #dcfce7;
+  border-color: #22c55e;
+}
+
+.usersPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.userForm {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.usersList {
+  display: grid;
+  gap: 12px;
+}
+
+.userCard {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--surface-secondary);
+}
+
+.userHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.userHeader div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.userHeader span,
+.activeToggle {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.activeToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.permissionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.permissionsGrid label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+:root[data-theme="light"] .navigation,
+:root[data-theme="light"] .content,
+:root[data-theme="light"] .header h1,
+:root[data-theme="light"] .content h2,
+:root[data-theme="light"] .field,
+:root[data-theme="light"] .toggleRow,
+:root[data-theme="light"] .notice h3,
+:root[data-theme="light"] .navItem {
+  color: #111827;
+}
+
+:root[data-theme="light"] .navItem.active,
+:root[data-theme="dark"] .navItem.active {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .field input,
+:root[data-theme="light"] .field select {
+  color: #111827;
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color-scheme: light;
+}
+
+:root[data-theme="light"] .field select option,
+:root[data-theme="light"] .navItem option {
+  color: #111827;
+  background: #ffffff;
+}
+
+:root[data-theme="light"] .notice p,
+:root[data-theme="light"] .header p {
+  color: #475569;
+}
+
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select {
+  color: var(--text-primary);
+  background: var(--surface-secondary);
+  border-color: var(--border);
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .field select option {
+  color: var(--text-primary);
+  background: var(--surface);
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .navigation {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .userForm,
+  .permissionsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 14px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navigation {
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+  }
+
+  .navItem {
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .userForm,
+  .permissionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .saveButton {
+    width: 100%;
+  }
+
+  .toast {
+    inset-inline: 12px;
+    bottom: 76px;
+  }
+}

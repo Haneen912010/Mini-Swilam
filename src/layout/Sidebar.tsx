@@ -11,6 +11,8 @@ import {
 
 import styles from "./css/Sidebar.module.css";
 import { useLanguage } from "../pages/dashboard/Logic/language-context";
+import { useEffect, useState } from "react";
+import { getActiveUser } from "../features/settings/Logic/settings.storage";
 
 type SidebarProps = {
   activePage: string;
@@ -19,14 +21,27 @@ type SidebarProps = {
 
 function Sidebar({ activePage, setActivePage }: SidebarProps) {
   const { t } = useLanguage();
+  const [activeUser, setActiveUserState] = useState(getActiveUser);
+  useEffect(() => {
+    const refresh = () => setActiveUserState(getActiveUser());
+    window.addEventListener("active-user-changed", refresh);
+    return () => window.removeEventListener("active-user-changed", refresh);
+  }, []);
   const navigationItems = [
     { label: t("dashboard"), icon: LayoutDashboard, page: "dashboard" },
     { label: t("customers"), icon: Users, page: "customers" },
     { label: t("projects"), icon: Building2, page: "projects" },
     { label: t("inventory"), icon: Package, page: "inventory" },
-    { label: t("stockMovements"), icon: ArrowLeftRight },
-    { label: t("stockRequests"), icon: ClipboardList },
+  {label: t("stockMovements"),icon: ArrowLeftRight,page: "stockMovements",},
+ {label: t("stockRequests"),icon: ClipboardList,page: "stockRequests",},
+ { label: t("settings"), icon: Settings, page: "settings" },
   ];
+  const visibleNavigationItems = navigationItems.filter(
+    (item) =>
+      activeUser?.permissions.includes(
+        item.page as "dashboard" | "customers" | "projects" | "inventory" | "stockMovements" | "stockRequests" | "settings"
+      ) ?? true
+  );
 
   return (
     <aside className={styles.sidebar}>
@@ -37,7 +52,7 @@ function Sidebar({ activePage, setActivePage }: SidebarProps) {
       </div>
 
       <nav className={styles.navigation}>
-        {navigationItems.map((item) => {
+        {visibleNavigationItems.map((item) => {
           const Icon = item.icon;
 
           return (
@@ -60,12 +75,7 @@ function Sidebar({ activePage, setActivePage }: SidebarProps) {
         })}
       </nav>
 
-      <div className={styles.settings}>
-        <button type="button" className={styles.navItem}>
-          <Settings size={20} />
-          <span>{t("settings")}</span>
-        </button>
-      </div>
+  
     </aside>
   );
 }

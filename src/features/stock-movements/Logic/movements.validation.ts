@@ -5,7 +5,9 @@ import type { MovementFormData } from "./movements.types";
 export function validateMovement(
   form: MovementFormData,
   items: InventoryItem[],
-  language: string
+  language: string,
+  allowNegativeStock = false,
+  requireMovementNote = false
 ): string | null {
   const ar = language === "ar";
   const item = items.find((i) => i.id === form.itemId);
@@ -28,7 +30,24 @@ export function validateMovement(
     return ar ? "أدخل تاريخًا صحيحًا" : "Enter a valid date";
   }
 
-  if (form.type === "out" && quantity > item[`${form.grade}Grade`]) {
+  if (requireMovementNote && !form.note.trim()) {
+    return ar ? "يرجى كتابة ملاحظات للحركة" : "Movement notes are required";
+  }
+
+  const gradeKey =
+    form.grade === "first"
+      ? "firstGrade"
+      : form.grade === "second"
+        ? "secondGrade"
+        : "thirdGrade";
+  const availableStock = Number(item[gradeKey]);
+
+  if (
+    form.type === "out" &&
+    !allowNegativeStock &&
+    (!Number.isFinite(availableStock) ||
+      quantity > Math.max(0, availableStock))
+  ) {
     return ar
       ? "الكمية المطلوبة أكبر من الرصيد المتاح لهذه الدرجة"
       : "Quantity exceeds available stock for this grade";

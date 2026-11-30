@@ -3,6 +3,7 @@ import type { KeyboardEvent } from "react";
 import type { InventoryItem } from "../Logic/inventory.types";
 import styles from "../Inventory.module.css";
 import { useLanguage } from "../../../pages/dashboard/Logic/language-context";
+import { getSettings } from "../../settings/Logic/settings.storage";
 
 export type InventorySummaryFilter =
   | "all"
@@ -16,20 +17,24 @@ type InventorySummaryProps = {
   onSelectFilter: (filter: InventorySummaryFilter) => void;
 };
 
-const numberFormatter = new Intl.NumberFormat("ar-EG");
-
-const currencyFormatter = new Intl.NumberFormat("ar-EG", {
-  style: "currency",
-  currency: "EGP",
-  maximumFractionDigits: 0,
-});
-
 function InventorySummary({
   items,
   selectedFilter,
   onSelectFilter,
 }: InventorySummaryProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const settings = getSettings();
+  const numberFormatter = new Intl.NumberFormat(
+    language === "ar" ? "ar-EG" : "en-US"
+  );
+  const currencyFormatter = new Intl.NumberFormat(
+    language === "ar" ? "ar-EG" : "en-US",
+    {
+      style: "currency",
+      currency: settings.currency,
+      maximumFractionDigits: 0,
+    }
+  );
 
   const totalItems = items.length;
 

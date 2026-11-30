@@ -228,6 +228,27 @@
   .pageHeading button {
     width: 100%;
   }
+}
+
+@media (max-width: 768px) {
+  .tableCard {
+    overflow-x: auto;
+  }
+
+  .table {
+    min-width: 680px;
+  }
+
+  .modalOverlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal {
+    max-height: 92dvh;
+    border-radius: 16px 16px 0 0;
+    border-bottom: 0;
+  }
 
   .modalOverlay {
     padding: 12px;

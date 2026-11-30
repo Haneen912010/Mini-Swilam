@@ -6,6 +6,7 @@ import {
 } from "../Logic/inventoryModal.styles";
 import styles from "../Inventory.module.css";
 import { useLanguage } from "../../../pages/dashboard/Logic/language-context";
+import { getSettings } from "../../settings/Logic/settings.storage";
 
 type Props = {
   formData: FormData;
@@ -14,6 +15,7 @@ type Props = {
 
 function InventoryModalFields({ formData, updateField }: Props) {
   const { t, language } = useLanguage();
+  const settings = getSettings();
 
   const fields: [keyof FormData, string, string][] = [
     ["name", t("item"), "Example"],
@@ -24,7 +26,7 @@ function InventoryModalFields({ formData, updateField }: Props) {
     ["secondGrade", t("secondGrade"), "0"],
     ["thirdGrade", t("thirdGrade"), "0"],
     ["reserved", language === "ar" ? "الكمية المحجوزة" : "Reserved Quantity", "0"],
-    ["unitCost", language === "ar" ? "سعر الوحدة بالجنيه" : "Unit Cost (EGP)", "0"],
+    ["unitCost", language === "ar" ? `سعر الوحدة بـ${settings.currency}` : `Unit Cost (${settings.currency})`, "0"],
     ["minQuantity", language === "ar" ? "الحد الأدنى للمخزون" : "Minimum Quantity", "0"],
   ];
 

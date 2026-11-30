@@ -18,7 +18,7 @@ function InventoryTable({
   onDelete,
   selectedFilter,
 }: InventoryTableProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   function getStatusLabel(status: InventoryItem["status"]) {
     switch (status) {
       case "in-stock":
@@ -45,7 +45,9 @@ function InventoryTable({
     }
   }
 
-  const numberFormatter = new Intl.NumberFormat("ar-EG");
+  const numberFormatter = new Intl.NumberFormat(
+    language === "ar" ? "ar-EG" : "en-US"
+  );
 
   return (
     <section className={styles.tableCard}>

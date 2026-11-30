@@ -7,10 +7,11 @@ type LowStockListProps = {
   items: InventoryItem[];
 };
 
-const numberFormatter = new Intl.NumberFormat("ar-EG");
-
 function LowStockList({ items }: LowStockListProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const numberFormatter = new Intl.NumberFormat(
+    language === "ar" ? "ar-EG" : "en-US"
+  );
   const lowStockItems = items.filter(
     (item) =>
       item.status === "low-stock" ||

@@ -1,0 +1,88 @@
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field label {
+  color: var(--text-primary);
+}
+
+.control {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  color-scheme: inherit;
+  outline: none;
+}
+
+.control::placeholder {
+  color: var(--text-secondary);
+}
+
+.control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px #2563eb18;
+}
+
+.control option {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.error {
+  grid-column: 1 / -1;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.actions button {
+  min-height: 42px;
+  padding: 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions button[type="submit"] {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.actions button:hover {
+  opacity: 0.88;
+}
+
+@media (max-width: 520px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    grid-column: 1;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+}

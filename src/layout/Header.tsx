@@ -2,6 +2,8 @@
 import { useLanguage } from "../pages/dashboard/Logic/language-context";
 import { Bell, Sun, Moon } from "lucide-react";
 import styles from "./css/Header.module.css";
+import { getSettings } from "../features/settings/Logic/settings.storage";
+import { getActiveUser } from "../features/settings/Logic/settings.storage";
 
 type HeaderProps = {
   theme: "light" | "dark";
@@ -10,6 +12,8 @@ type HeaderProps = {
 
 function Header({ theme, onToggleTheme }: HeaderProps) {
   const { t, toggleLanguage, language } = useLanguage();
+  const settings = getSettings();
+  const activeUser = getActiveUser();
 
   return (
     <header className={styles.header}>
@@ -22,18 +26,20 @@ function Header({ theme, onToggleTheme }: HeaderProps) {
           className={styles.search}
         />
 
-        <button
+        {settings.notifications && <button
           type="button"
           className={styles.iconButton}
           aria-label={t("notifications")}
         >
           <Bell size={20} />
-        </button>
+        </button>}
 
         <div className={styles.user}>
-          <div className={styles.avatar}>م</div>
+          <div className={styles.avatar}>
+            {(activeUser?.name ?? "م").slice(0, 1)}
+          </div>
           <span className={styles.userName}>
-            {t("systemManager")}
+            {activeUser?.name ?? settings.companyName}
           </span>
 
           <button

@@ -11,6 +11,10 @@ import { useCustomers } from "../features/customers/logic/useCustomers";
 import Inventory from "../features/inventory/Inventory";
 import { LanguageProvider } from "../pages/dashboard/Components/LanguageContext";
 import { useLanguage } from "../pages/dashboard/Logic/language-context";
+import StockMovements from "../features/stock-movements/StockMovements";
+import StockRequests from "../features/stock-requests/StockRequests";
+import Settings from "../features/settings/Settings";
+import { getActiveUser } from "../features/settings/Logic/settings.storage";
 
 export type Customer = {
   id: number;
@@ -29,6 +33,23 @@ function AppLayout() {
 
 function AppLayoutContent() {
   const [activePage, setActivePage] = useState("dashboard");
+  const [activeUser, setActiveUserState] = useState(getActiveUser);
+  useEffect(() => {
+    const refresh = () => setActiveUserState(getActiveUser());
+    window.addEventListener("active-user-changed", refresh);
+    return () => window.removeEventListener("active-user-changed", refresh);
+  }, []);
+  useEffect(() => {
+    if (
+      activeUser &&
+      activePage !== "dashboard" &&
+      !activeUser.permissions.includes(
+        activePage as "customers" | "projects" | "inventory" | "stockMovements" | "stockRequests" | "settings"
+      )
+    ) {
+      setActivePage("dashboard");
+    }
+  }, [activePage, activeUser]);
   const [theme, setTheme] = useState<"light" | "dark">(() => {
   return localStorage.getItem("app-theme") === "dark"
     ? "dark"
@@ -42,6 +63,9 @@ useEffect(() => {
 
 const toggleTheme = () => {
   setTheme((current) => current === "light" ? "dark" : "light");
+};
+const setPageTheme = (nextTheme: "light" | "dark") => {
+  setTheme(nextTheme);
 };
   const { direction } = useLanguage();
 
@@ -103,6 +127,14 @@ const toggleTheme = () => {
             />
           )}
           {activePage === "inventory" && <Inventory />}
+          {activePage === "stockMovements" && <StockMovements />}
+          {activePage === "stockRequests" && <StockRequests />}
+        {activePage === "settings" && (
+  <Settings
+    theme={theme}
+    onThemeChange={setPageTheme}
+  />
+)}
         </main>
       </div>
   );

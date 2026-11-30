@@ -16,10 +16,12 @@ type StockStatusChartProps = {
   items: InventoryItem[];
 };
 
-const numberFormatter = new Intl.NumberFormat("ar-EG");
 
 function StockStatusChart({ items }: StockStatusChartProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const numberFormatter = new Intl.NumberFormat(
+    language === "ar" ? "ar-EG" : "en-US"
+  );
   const totalItems = items.length;
 
   const chartData = [

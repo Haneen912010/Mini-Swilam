@@ -12,21 +12,26 @@ import {
 import type { InventoryItem } from "../Logic/inventory.types";
 import styles from "../Inventory.module.css";
 import { useLanguage } from "../../../pages/dashboard/Logic/language-context";
+import { getSettings } from "../../settings/Logic/settings.storage";
 
 type InventoryValueChartProps = {
   items: InventoryItem[];
 };
 
-const numberFormatter = new Intl.NumberFormat("ar-EG");
-
-const currencyFormatter = new Intl.NumberFormat("ar-EG", {
-  style: "currency",
-  currency: "EGP",
-  maximumFractionDigits: 0,
-});
-
 function InventoryValueChart({ items }: InventoryValueChartProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const settings = getSettings();
+  const numberFormatter = new Intl.NumberFormat(
+    language === "ar" ? "ar-EG" : "en-US"
+  );
+  const currencyFormatter = new Intl.NumberFormat(
+    language === "ar" ? "ar-EG" : "en-US",
+    {
+      style: "currency",
+      currency: settings.currency,
+      maximumFractionDigits: 0,
+    }
+  );
   const chartData = items
     .map((item) => {
       const quantity =

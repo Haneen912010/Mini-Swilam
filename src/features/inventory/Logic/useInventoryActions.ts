@@ -4,6 +4,7 @@ import type { InventoryItem } from "./inventory.types";
 import type { FormData } from "./inventory.form";
 import { validateInventoryForm } from "./inventory.validation";
 import { buildInventoryItemData } from "./inventory.helpers";
+import { getSettings } from "../../settings/Logic/settings.storage";
 
 type Params = {
   items: InventoryItem[];
@@ -36,7 +37,11 @@ export function useInventoryActions(params: Params) {
       return;
     }
 
-    const itemData = buildInventoryItemData(formData, editingItem);
+    const itemData = buildInventoryItemData(
+      formData,
+      editingItem,
+      getSettings().minStockAlert
+    );
 
     if (editingItem) {
       setItems((current) =>
