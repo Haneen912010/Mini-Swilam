@@ -33,23 +33,25 @@ function AppLayout() {
 
 function AppLayoutContent() {
   const [activePage, setActivePage] = useState("dashboard");
-  const [activeUser, setActiveUserState] = useState(getActiveUser);
   useEffect(() => {
-    const refresh = () => setActiveUserState(getActiveUser());
+    const refresh = () => {
+      const nextActiveUser = getActiveUser();
+      setActivePage((currentPage) => {
+        if (
+          currentPage !== "dashboard" &&
+          nextActiveUser &&
+          !nextActiveUser.permissions.includes(
+            currentPage as "customers" | "projects" | "inventory" | "stockMovements" | "stockRequests" | "settings"
+          )
+        ) {
+          return "dashboard";
+        }
+        return currentPage;
+      });
+    };
     window.addEventListener("active-user-changed", refresh);
     return () => window.removeEventListener("active-user-changed", refresh);
   }, []);
-  useEffect(() => {
-    if (
-      activeUser &&
-      activePage !== "dashboard" &&
-      !activeUser.permissions.includes(
-        activePage as "customers" | "projects" | "inventory" | "stockMovements" | "stockRequests" | "settings"
-      )
-    ) {
-      setActivePage("dashboard");
-    }
-  }, [activePage, activeUser]);
   const [theme, setTheme] = useState<"light" | "dark">(() => {
   return localStorage.getItem("app-theme") === "dark"
     ? "dark"
